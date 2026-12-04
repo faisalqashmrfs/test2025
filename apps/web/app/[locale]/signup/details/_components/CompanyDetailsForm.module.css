@@ -1,0 +1,578 @@
+/* ===== حركات الأنيميشن الاحترافية ===== */
+@keyframes fadeSlideUp {
+  0% {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes progressGrow50 {
+  0% {
+    width: 25%;
+  }
+  100% {
+    width: 50%;
+  }
+}
+
+@keyframes slowZoom {
+  0% {
+    transform: scale(1);
+  }
+  100% {
+    transform: scale(1.06);
+  }
+}
+
+@keyframes shimmerSweep {
+  0% {
+    left: -100%;
+  }
+  100% {
+    left: 200%;
+  }
+}
+
+@keyframes guestItemEnter {
+  0% {
+    opacity: 0;
+    transform: translateY(-10px) scale(0.98);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes badgePop {
+  0% {
+    transform: scale(0.92);
+  }
+  60% {
+    transform: scale(1.08);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* ===== الحاوية الرئيسية ===== */
+.pageWrapper {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  min-height: 100vh;
+  width: 100%;
+  background-color: #cbd5e1;
+  overflow-x: hidden;
+}
+
+/* ===== القسم الأيسر: النموذج ===== */
+.leftFormSection {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 2rem 4.5rem;
+  background-color: #cbd5e1;
+  position: relative;
+  z-index: 2;
+}
+
+.topBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  animation: fadeSlideUp 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.backBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  background: none;
+  border: none;
+  color: #334155;
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  padding: 0.25rem 0;
+  transition: color 0.2s ease, transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.backBtn:hover {
+  color: #0b132b;
+  transform: translateX(-4px);
+}
+
+.backArrow {
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.backBtn:hover .backArrow {
+  transform: translateX(-2px);
+}
+
+.logoBadge {
+  font-size: 1.75rem;
+  font-weight: 900;
+  font-style: italic;
+  color: #0b132b;
+  letter-spacing: -0.04em;
+  display: inline-flex;
+  align-items: center;
+  padding: 0.25rem 0.5rem;
+  border-bottom: 3px solid #0b132b;
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.logoBadge:hover {
+  transform: scale(1.08) rotate(-2deg);
+}
+
+/* ===== حاوية المحتوى في المنتصف ===== */
+.contentContainer {
+  max-width: 470px;
+  width: 100%;
+  margin: 1rem auto;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ===== شريط اكتمال الملف (50%) ===== */
+.progressSection {
+  margin-bottom: 1.25rem;
+  opacity: 0;
+  animation: fadeSlideUp 0.55s cubic-bezier(0.16, 1, 0.3, 1) 0.08s forwards;
+}
+
+.progressHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.4rem;
+}
+
+.progressLabel {
+  font-size: 0.625rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  color: #475569;
+}
+
+.progressPercent {
+  font-size: 0.6875rem;
+  font-weight: 800;
+  color: #0b132b;
+}
+
+.progressTrack {
+  width: 100%;
+  height: 3px;
+  background-color: #94a3b8;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.progressFill {
+  height: 100%;
+  background-color: #0b132b;
+  border-radius: 999px;
+  animation: progressGrow50 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.2s forwards;
+}
+
+/* ===== العنوان والوصف ===== */
+.headerGroup {
+  margin-bottom: 1.1rem;
+  opacity: 0;
+  animation: fadeSlideUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.14s forwards;
+}
+
+.title {
+  font-size: 1.9rem;
+  font-weight: 800;
+  color: #0b132b;
+  margin: 0 0 0.35rem 0;
+  letter-spacing: -0.02em;
+}
+
+.subtitle {
+  font-size: 0.75rem;
+  line-height: 1.5;
+  font-weight: 500;
+  color: #475569;
+  margin: 0;
+}
+
+/* ===== بطاقة ملخص الموعد مع زر Edit ===== */
+.scheduleSummaryCard {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  background-color: #e2e8f0;
+  border: 1.5px solid #94a3b8;
+  border-radius: 0.5rem;
+  padding: 0.65rem 0.9rem;
+  margin-bottom: 1.25rem;
+  opacity: 0;
+  animation: fadeSlideUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.2s forwards;
+  transition: border-color 0.25s ease, background-color 0.25s ease, transform 0.25s ease;
+}
+
+.scheduleSummaryCard:hover {
+  background-color: #f1f5f9;
+  border-color: #0b132b;
+  transform: translateY(-1px);
+}
+
+.summaryText {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #334155;
+}
+
+.summaryHighlight {
+  color: #0b132b;
+  font-weight: 800;
+}
+
+.editBtn {
+  background: none;
+  border: none;
+  color: #0b132b;
+  font-size: 0.75rem;
+  font-weight: 800;
+  text-decoration: underline;
+  cursor: pointer;
+  padding: 0.15rem 0.35rem;
+  border-radius: 0.25rem;
+  transition: background-color 0.2s ease, transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.editBtn:hover {
+  background-color: rgba(11, 19, 43, 0.08);
+  transform: scale(1.06);
+}
+
+/* ===== قسم Your Information ===== */
+.sectionHeading {
+  font-size: 1rem;
+  font-weight: 800;
+  color: #0b132b;
+  margin: 0 0 0.15rem 0;
+}
+
+.sectionHint {
+  font-size: 0.72rem;
+  color: #64748b;
+  margin: 0 0 0.85rem 0;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  opacity: 0;
+  animation: fadeSlideUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.26s forwards;
+}
+
+.fieldGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 0.32rem;
+}
+
+.twoColsGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+}
+
+.labelRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #334155;
+  transition: color 0.2s ease;
+}
+
+.fieldGroup:focus-within .label {
+  color: #0b132b;
+}
+
+.requiredTag {
+  font-size: 0.625rem;
+  font-weight: 600;
+  color: #64748b;
+}
+
+.inputBox {
+  position: relative;
+  display: flex;
+  align-items: center;
+  background-color: #e2e8f0;
+  border: 1.5px solid transparent;
+  border-radius: 0.45rem;
+  height: 40px;
+  padding: 0 0.8rem;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 2px 4px rgba(11, 19, 43, 0.03);
+}
+
+.inputBox:hover {
+  background-color: #f1f5f9;
+  border-color: #94a3b8;
+}
+
+.inputBox:focus-within {
+  background-color: #ffffff;
+  border-color: #0b132b;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(11, 19, 43, 0.1);
+}
+
+.input {
+  width: 100%;
+  background: transparent;
+  border: none;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: #0b132b;
+  outline: none;
+}
+
+.input::placeholder {
+  color: #94a3b8;
+}
+
+.inputIcon {
+  color: #64748b;
+  display: flex;
+  align-items: center;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.inputBox:focus-within .inputIcon {
+  color: #0b132b;
+  transform: scale(1.1);
+}
+
+/* ===== قسم إضافة الضيوف (Add Guests) ===== */
+.guestsSection {
+  margin-top: 0.35rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.guestsHeaderRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.guestsTitle {
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: #0b132b;
+  margin: 0;
+}
+
+.guestsSubtitle {
+  font-size: 0.7rem;
+  color: #64748b;
+  margin: 0;
+}
+
+.guestsControls {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.counterBadge {
+  background-color: #0b132b;
+  color: #ffffff;
+  font-size: 0.6875rem;
+  font-weight: 800;
+  padding: 0.25rem 0.55rem;
+  border-radius: 0.35rem;
+  letter-spacing: 0.04em;
+  animation: badgePop 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.addGuestBtn {
+  background-color: #0b132b;
+  color: #ffffff;
+  border: none;
+  font-size: 0.6875rem;
+  font-weight: 800;
+  padding: 0.25rem 0.65rem;
+  border-radius: 0.35rem;
+  cursor: pointer;
+  transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.2s ease;
+}
+
+.addGuestBtn:hover:not(:disabled) {
+  background-color: #16224a;
+  transform: translateY(-1px) scale(1.04);
+}
+
+.addGuestBtn:active:not(:disabled) {
+  transform: scale(0.95);
+}
+
+.addGuestBtn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.guestItemAnimated {
+  animation: guestItemEnter 0.32s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.removeGuestBtn {
+  background: none;
+  border: none;
+  color: #64748b;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  padding: 0 0 0 0.35rem;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.removeGuestBtn:hover {
+  color: #dc2626;
+  transform: scale(1.15);
+}
+
+/* ===== زر إرسال الطلب ===== */
+.submitBtn {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  background-color: #0b132b;
+  color: #ffffff;
+  border: none;
+  border-radius: 0.5rem;
+  padding: 0.9rem;
+  font-size: 0.825rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  cursor: pointer;
+  margin-top: 0.85rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 0.25s ease,
+    background-color 0.25s ease;
+}
+
+.submitBtn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.22),
+    transparent
+  );
+  transform: skewX(-25deg);
+}
+
+.submitBtn:hover {
+  background-color: #16224a;
+  transform: translateY(-2px);
+  box-shadow: 0 12px 26px rgba(11, 19, 43, 0.28);
+}
+
+.submitBtn:hover::before {
+  animation: shimmerSweep 0.75s ease forwards;
+}
+
+.submitBtn:active {
+  transform: scale(0.97);
+}
+
+.submittedBanner {
+  margin-top: 0.75rem;
+  background-color: #dcfce7;
+  border: 1.5px solid #16a34a;
+  color: #15803d;
+  border-radius: 0.5rem;
+  padding: 0.65rem 0.85rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-align: center;
+  animation: guestItemEnter 0.35s ease forwards;
+}
+
+/* ===== القسم الأيمن: صورة قاعة الاجتماعات مع الكرة الأرضية ===== */
+.rightVisualSection {
+  position: relative;
+  overflow: hidden;
+  background-color: #94a3b8;
+}
+
+.meetingRoomBackground {
+  position: absolute;
+  inset: 0;
+  background-image: url('https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1400&q=80');
+  background-size: cover;
+  background-position: center;
+  filter: grayscale(100%) contrast(1.05) brightness(0.92);
+  animation: slowZoom 18s ease-in-out infinite alternate;
+}
+
+.visualOverlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    270deg,
+    rgba(148, 163, 184, 0.25) 0%,
+    rgba(203, 213, 225, 0.74) 72%,
+    #cbd5e1 100%
+  );
+}
+
+/* ===== الفوتر ===== */
+.footerText {
+  text-align: center;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  color: #64748b;
+  letter-spacing: 0.05em;
+  opacity: 0;
+  animation: fadeSlideUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.4s forwards;
+}
+
+@media (max-width: 960px) {
+  .pageWrapper {
+    grid-template-columns: 1fr;
+  }
+  .rightVisualSection {
+    display: none;
+  }
+  .leftFormSection {
+    padding: 1.75rem 1.25rem;
+  }
+  .twoColsGrid {
+    grid-template-columns: 1fr;
+  }
+}

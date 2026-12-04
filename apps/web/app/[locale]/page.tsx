@@ -1,11 +1,9 @@
-import { useTranslations } from 'next-intl';
+import React from 'react';
+import LoginForm from './login/_components/LoginForm';
+
 
 export default function HomePage() {
-  const t = useTranslations('common');
+  return <LoginForm />;
+
   
-  return (
-    <main className="p-8">
-      <h1 className="text-2xl font-bold">XCarBox Web</h1>
-    </main>
-  );
 }
