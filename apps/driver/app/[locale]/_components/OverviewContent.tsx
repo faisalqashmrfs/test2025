@@ -9,6 +9,7 @@ import {
 import EarningsChart from './EarningsChart';
 import RecentActivities from './RecentActivities';
 import styles from './OverviewContent.module.css';
+import { AlertCircleIcon, ArrowRightIcon, CheckCircle2Icon, ExternalLinkIcon } from '@xcarbox/icons';
 
 const SafeLink = Link as unknown as React.FC<any>;
 const SafeArrowRight = ArrowRight as unknown as React.FC<any>;
@@ -40,7 +41,7 @@ export default function OverviewContent({ locale }: OverviewContentProps) {
         </div>
         <SafeLink href={`/${locale}/trips`} className={styles.driverBannerBtn}>
           <span>Continue Job</span>
-          <SafeArrowRight className="w-3.5 h-3.5" />
+          <ArrowRightIcon className="w-3.5 h-3.5" />
         </SafeLink>
       </div>
 
@@ -49,7 +50,7 @@ export default function OverviewContent({ locale }: OverviewContentProps) {
         <div className={styles.driverMetaRow}>
           <span>Oct 26, 2023, 08:20AM</span>
           <span className={styles.driverVerifiedBadge}>
-            <SafeCheckCircle2 className="w-3 h-3" />
+            <CheckCircle2Icon className="w-3 h-3 text-[#166534]"/>
             VERIFIED
           </span>
         </div>
@@ -69,7 +70,7 @@ export default function OverviewContent({ locale }: OverviewContentProps) {
               <div className={styles.driverCardHeader}>
                 <span className={styles.driverCardTitleText}>TRIPS</span>
                 <SafeLink href={`/${locale}/trips`} className="text-gray-400 hover:text-gray-600">
-                  <SafeExternalLink className="w-4 h-4" />
+                  <ExternalLinkIcon className="w-4 h-4 text-[#132246]" />
                 </SafeLink>
               </div>
               <div className={styles.driverCardValueLarge}>142</div>
@@ -93,7 +94,7 @@ export default function OverviewContent({ locale }: OverviewContentProps) {
               <div className={styles.driverCardHeader}>
                 <span className={styles.driverCardTitleText}>Pending WALLET</span>
                 <SafeLink href={`/${locale}/earnings`} className="text-gray-400 hover:text-gray-600">
-                  <SafeExternalLink className="w-4 h-4" />
+                  <ExternalLinkIcon className="w-4 h-4 text-[#132246]" />
                 </SafeLink>
               </div>
               <div className={styles.driverCardValueLarge}>&euro;3,540.00</div>
@@ -117,7 +118,7 @@ export default function OverviewContent({ locale }: OverviewContentProps) {
               <div className={styles.driverCardHeader}>
                 <span className={styles.driverCardTitleText}>PERFORMANCE</span>
                 <SafeLink href={`/${locale}/performance`} className="text-gray-400 hover:text-gray-600">
-                  <SafeExternalLink className="w-4 h-4" />
+                  <ExternalLinkIcon className="w-4 h-4 text-[#132246]" />
                 </SafeLink>
               </div>
               <div className={styles.driverCardValueLarge}>94.6%</div>
@@ -141,7 +142,7 @@ export default function OverviewContent({ locale }: OverviewContentProps) {
               <div className={styles.driverCardHeader}>
                 <span className={styles.driverCardTitleText}>Account</span>
                 <SafeLink href={`/${locale}/qualifications`} className="text-gray-400 hover:text-gray-600">
-                  <SafeExternalLink className="w-4 h-4" />
+                  <ExternalLinkIcon className="w-4 h-4 text-[#132246]" />
                 </SafeLink>
               </div>
               <div className={styles.driverCardValueMedium}>Verified</div>
@@ -149,15 +150,15 @@ export default function OverviewContent({ locale }: OverviewContentProps) {
             <div className={styles.driverStatusCheckList}>
               <div className={styles.driverStatusCheckItem}>
                 <span>Driving License</span>
-                <SafeCheckCircle2 className="w-4 h-4 text-emerald-500" />
+                <CheckCircle2Icon className="w-3 h-3 text-[#166534]"/>
               </div>
               <div className={styles.driverStatusCheckItem}>
                 <span>Identity Document</span>
-                <SafeCheckCircle2 className="w-4 h-4 text-emerald-500" />
+                <CheckCircle2Icon className="w-3 h-3 text-[#166534]"/>
               </div>
               <div className={styles.driverStatusCheckItem}>
                 <span>Bank Account</span>
-                <SafeAlertCircle className="w-4 h-4 text-rose-500" />
+                <AlertCircleIcon className="w-4 h-4 text-[#991B1B]" />
               </div>
             </div>
           </div>

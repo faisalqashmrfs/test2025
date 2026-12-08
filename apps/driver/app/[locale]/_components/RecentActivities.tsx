@@ -8,6 +8,8 @@ import {
   SlidersHorizontal, 
   Receipt 
 } from 'lucide-react';
+
+import { CarIcon, CheckCircle2Icon, FileTextIcon } from '@xcarbox/icons';
 import styles from './RecentActivities.module.css';
 
 const SafeLink = Link as unknown as React.FC<any>;
@@ -33,9 +35,9 @@ export default function RecentActivities({ locale }: RecentActivitiesProps) {
         {/* النشاط الأول */}
         <div className={styles.activityCardLight}>
           <div className={styles.activityItemLeft}>
-            <div className={styles.activityIconBoxLight}>
-              <SafeTruck className="w-6 h-6" />
-            </div>
+            
+              <CarIcon className="w-5 h-5" />
+            
             <div>
               <h4 className={styles.activityTitleLight}>Frankfurt Hub Drop-off</h4>
               <p className={styles.activityDescLight}>Successfully delivered 2x Porsche 911s. Client signed off.</p>
@@ -47,9 +49,9 @@ export default function RecentActivities({ locale }: RecentActivitiesProps) {
         {/* النشاط الثاني */}
         <div className={styles.activityCardDark}>
           <div className={styles.activityItemLeft}>
-            <div className={styles.activityIconBoxDark}>
-              <SafeFileText className="w-6 h-6" />
-            </div>
+            
+              <FileTextIcon className="w-6 h-6" />
+            
             <div>
               <h4 className={styles.activityTitleDark}>Manifest Updated</h4>
               <p className={styles.activityDescDark}>New routing instructions for Mission 01 received.</p>
@@ -61,9 +63,9 @@ export default function RecentActivities({ locale }: RecentActivitiesProps) {
         {/* النشاط الثالث */}
         <div className={styles.activityCardDark}>
           <div className={styles.activityItemLeft}>
-            <div className={styles.activityIconBoxDark}>
-              <SafeCheckCircle className="w-6 h-6" />
-            </div>
+            
+              <CheckCircle2Icon className="w-6 h-6" />
+            
             <div>
               <h4 className={styles.activityTitleDark}>System Check Complete</h4>
               <p className={styles.activityDescDark}>All telemetry and diagnostic sensors verified.</p>

@@ -1,5 +1,5 @@
 // apps/driver/components/OverviewContent.tsx
-
+import { ArrowRightIcon } from '@xcarbox/icons';
 import React from 'react';
 import Link from 'next/link';
 import { 
@@ -40,7 +40,7 @@ export default function OverviewContent({ locale }: OverviewContentProps) {
           className="bg-white text-gray-950 hover:bg-gray-100 px-4 py-2 rounded-lg text-xs font-bold tracking-wider uppercase transition-colors flex items-center gap-1.5 shadow"
         >
           <span>Continue Job</span>
-          <ArrowRight className="w-3.5 h-3.5" />
+          <ArrowRightIcon className="w-3.5 h-3.5" />
         </Link>
       </div>
 

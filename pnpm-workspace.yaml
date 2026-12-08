@@ -3,6 +3,8 @@ packages:
   - "packages/platform/*"
   - "packages/domains/*"
   - "packages/workflows"
+  - "packages/*"
+  - "packages/**"
 allowBuilds:
   '@parcel/watcher': false
   '@swc/core': false

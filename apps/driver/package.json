@@ -10,6 +10,7 @@
   },
   "dependencies": {
     "@xcarbox/api": "workspace:*",
+    "@xcarbox/icons": "workspace:*",
     "@xcarbox/auth": "workspace:*",
     "@xcarbox/cars": "workspace:*",
     "@xcarbox/i18n": "workspace:*",

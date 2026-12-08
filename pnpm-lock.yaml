@@ -112,6 +112,9 @@ importers:
       '@xcarbox/i18n':
         specifier: workspace:*
         version: link:../../packages/platform/i18n
+      '@xcarbox/icons':
+        specifier: workspace:*
+        version: link:../../packages/icons
       '@xcarbox/ui':
         specifier: workspace:*
         version: link:../../packages/platform/ui
@@ -202,6 +205,12 @@ importers:
         specifier: ^19.0.0
         version: 19.2.8
 
+  packages/icons:
+    dependencies:
+      react:
+        specifier: ^18.0.0
+        version: 18.3.1
+
   packages/platform/api:
     dependencies:
       axios:
@@ -228,6 +237,15 @@ importers:
       tailwind-merge:
         specifier: ^3.0.0
         version: 3.6.0
+
+  packages/workflows/checkout:
+    dependencies:
+      '@xcarbox/cars':
+        specifier: workspace:*
+        version: link:../../domains/cars
+      react:
+        specifier: ^19.0.0
+        version: 19.2.8
 
 packages:
 
