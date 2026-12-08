@@ -1,0 +1,610 @@
+/* ===== حركات الدخول الأساسية ===== */
+@keyframes fadeSlideUp {
+  0% {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slowZoom {
+  0% {
+    transform: scale(1);
+  }
+  100% {
+    transform: scale(1.06);
+  }
+}
+
+@keyframes shimmerSweep {
+  0% {
+    left: -100%;
+  }
+  100% {
+    left: 200%;
+  }
+}
+
+/* ===== حركات السمايل التفاعلي (Security Smiley) ===== */
+@keyframes idleBlink {
+  0%, 92%, 100% {
+    transform: scaleY(1);
+  }
+  96% {
+    transform: scaleY(0.1);
+  }
+}
+
+@keyframes headTiltWatch {
+  0%, 100% {
+    transform: rotate(-6deg) translateY(0);
+  }
+  50% {
+    transform: rotate(-10deg) translateY(-2px);
+  }
+}
+
+@keyframes shieldShy {
+  0% {
+    transform: scale(0.92) rotate(4deg);
+  }
+  50% {
+    transform: scale(1.04) rotate(-3deg);
+  }
+  100% {
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+/* ===== نبضة الكتابة على الحقول ===== */
+@keyframes keystrokePulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(11, 19, 43, 0.25);
+  }
+  70% {
+    box-shadow: 0 0 0 6px rgba(11, 19, 43, 0);
+  }
+  100% {
+    box-shadow: 0 8px 20px rgba(11, 19, 43, 0.1);
+  }
+}
+
+@keyframes iconPop {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.25) rotate(-8deg);
+  }
+  100% {
+    transform: scale(1.1) rotate(0deg);
+  }
+}
+
+/* ===== الحاوية الرئيسية ===== */
+.pageWrapper {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  min-height: 100vh;
+  width: 100%;
+  background-color: #cbd5e1;
+  overflow: hidden;
+}
+
+.leftVisualSection {
+  position: relative;
+  overflow: hidden;
+  background-color: #94a3b8;
+}
+
+.carBackground {
+  position: absolute;
+  inset: 0;
+  background-image: url('https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1400&q=80');
+  background-size: cover;
+  background-position: center;
+  filter: grayscale(100%) contrast(1.05) brightness(0.92);
+  animation: slowZoom 18s ease-in-out infinite alternate;
+}
+
+.visualOverlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(148, 163, 184, 0.25) 0%,
+    rgba(203, 213, 225, 0.75) 75%,
+    #cbd5e1 100%
+  );
+}
+
+.rightFormSection {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 2.5rem 4.5rem;
+  background-color: #cbd5e1;
+  position: relative;
+  z-index: 2;
+}
+
+.topLogoRow {
+  display: flex;
+  justify-content: flex-end;
+  animation: fadeSlideUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.logoBadge {
+  font-size: 1.75rem;
+  font-weight: 900;
+  font-style: italic;
+  color: #0b132b;
+  letter-spacing: -0.04em;
+  display: inline-flex;
+  align-items: center;
+  padding: 0.25rem 0.5rem;
+  border-bottom: 3px solid #0b132b;
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.logoBadge:hover {
+  transform: scale(1.08) rotate(-2deg);
+}
+
+.formContainer {
+  max-width: 420px;
+  width: 100%;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ===== رأس النموذج مع السمايل التفاعلي ===== */
+.headerGroup {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 2rem;
+  opacity: 0;
+  animation: fadeSlideUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.1s forwards;
+}
+
+.title {
+  font-size: 2rem;
+  font-weight: 800;
+  color: #0b132b;
+  margin: 0 0 0.35rem 0;
+  letter-spacing: -0.02em;
+}
+
+.subtitle {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #475569;
+  letter-spacing: 0.08em;
+  margin: 0;
+}
+
+/* ===== السمايل التفاعلي (XCB Security Avatar) ===== */
+.smileyFace {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background-color: #0b132b;
+  color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  box-shadow: 0 6px 16px rgba(11, 19, 43, 0.2);
+  border: 2px solid #94a3b8;
+  transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+  flex-shrink: 0;
+}
+
+.smileyWatching {
+  animation: headTiltWatch 1.6s ease-in-out infinite;
+  border-color: #38bdf8;
+  box-shadow: 0 8px 20px rgba(56, 189, 248, 0.28);
+}
+
+.smileyHiding {
+  animation: shieldShy 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+  background-color: #16224a;
+  border-color: #34d399;
+}
+
+.smileyPeeking {
+  transform: rotate(8deg) scale(1.06);
+  border-color: #fbbf24;
+}
+
+.eyesRow {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  height: 10px;
+}
+
+.eyeOpen {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: #ffffff;
+  animation: idleBlink 4s infinite;
+  transition: transform 0.25s ease;
+}
+
+.eyeLookDown {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: #38bdf8;
+  transform: translate(-2px, 2px);
+  transition: transform 0.25s ease;
+}
+
+.eyeClosed {
+  width: 8px;
+  height: 2.5px;
+  border-radius: 2px;
+  background-color: #34d399;
+  transition: all 0.25s ease;
+}
+
+.eyeWink {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: #fbbf24;
+  transform: scale(1.15);
+}
+
+.mouthSmile {
+  width: 14px;
+  height: 6px;
+  border-bottom: 2.5px solid #ffffff;
+  border-radius: 0 0 10px 10px;
+  transition: all 0.3s ease;
+}
+
+.mouthO {
+  width: 7px;
+  height: 7px;
+  border: 2px solid #38bdf8;
+  border-radius: 50%;
+  transition: all 0.3s ease;
+}
+
+.mouthFlat {
+  width: 11px;
+  height: 2px;
+  background-color: #34d399;
+  border-radius: 2px;
+  transition: all 0.3s ease;
+}
+
+/* ===== الحقول التفاعلية ===== */
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.inputGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  opacity: 0;
+  animation: fadeSlideUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.2s forwards;
+}
+
+.inputGroupDelay {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  opacity: 0;
+  animation: fadeSlideUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.3s forwards;
+}
+
+.label {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: #334155;
+  transition: color 0.25s ease, transform 0.25s ease;
+}
+
+.inputGroup:focus-within .label,
+.inputGroupDelay:focus-within .label {
+  color: #0b132b;
+  transform: translateX(3px);
+}
+
+.inputWrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  background-color: #e2e8f0;
+  border: 1.5px solid transparent;
+  border-radius: 0.5rem;
+  overflow: hidden;
+  transition: all 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 2px 4px rgba(11, 19, 43, 0.03);
+}
+
+.inputWrapper:hover {
+  background-color: #f1f5f9;
+  border-color: #94a3b8;
+}
+
+.inputWrapper:focus-within {
+  background-color: #ffffff;
+  border-color: #0b132b;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(11, 19, 43, 0.12);
+}
+
+.inputTypingPulse {
+  animation: keystrokePulse 0.35s ease-out;
+}
+
+.input {
+  width: 100%;
+  background: transparent;
+  border: none;
+  padding: 0.875rem 2.75rem 0.875rem 1rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #0b132b;
+  outline: none;
+}
+
+.input::placeholder {
+  color: #94a3b8;
+}
+
+.inputIconBtn {
+  position: absolute;
+  right: 0.875rem;
+  background: none;
+  border: none;
+  color: #64748b;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+  transition: color 0.25s ease, transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.inputWrapper:focus-within .inputIconBtn {
+  color: #0b132b;
+  animation: iconPop 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+/* ===== شريط التفاعل السفلي لحقل كلمة المرور ===== */
+.passwordStrengthTrack {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background-color: transparent;
+}
+
+.passwordStrengthFill {
+  height: 100%;
+  background: linear-gradient(90deg, #38bdf8, #0b132b);
+  transition: width 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.strengthEmpty {
+  width: 0%;
+}
+
+.strengthWeak {
+  width: 35%;
+}
+
+.strengthMedium {
+  width: 70%;
+}
+
+.strengthStrong {
+  width: 100%;
+}
+
+/* ===== خيارات الجلسة ونسيت كلمة المرور ===== */
+.optionsRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 0.25rem;
+  opacity: 0;
+  animation: fadeSlideUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.38s forwards;
+}
+
+.checkboxLabel {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.725rem;
+  font-weight: 700;
+  color: #475569;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  user-select: none;
+  transition: color 0.2s ease;
+}
+
+.checkboxLabel:hover {
+  color: #0b132b;
+}
+
+.checkbox {
+  width: 16px;
+  height: 16px;
+  accent-color: #0b132b;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.checkbox:checked {
+  transform: scale(1.12);
+}
+
+.forgotLink {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #0b132b;
+  text-decoration: underline;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.forgotLink:hover {
+  opacity: 0.75;
+  transform: translateX(-2px);
+}
+
+/* ===== زر تسجيل الدخول مع تأثير الوميض ===== */
+.submitBtn {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  background-color: #0b132b;
+  color: #ffffff;
+  border: none;
+  border-radius: 0.5rem;
+  padding: 0.95rem;
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  cursor: pointer;
+  margin-top: 0.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  opacity: 0;
+  animation: fadeSlideUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.45s forwards;
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 0.25s ease,
+    background-color 0.25s ease;
+}
+
+.submitBtn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.22),
+    transparent
+  );
+  transform: skewX(-25deg);
+}
+
+.submitBtn:hover {
+  background-color: #16224a;
+  transform: translateY(-2px);
+  box-shadow: 0 12px 26px rgba(11, 19, 43, 0.28);
+}
+
+.submitBtn:hover::before {
+  animation: shimmerSweep 0.75s ease forwards;
+}
+
+.submitBtn:active {
+  transform: scale(0.97);
+}
+
+.btnArrow {
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.submitBtn:hover .btnArrow {
+  transform: translateX(4px);
+}
+
+/* ===== الفاصل ورابط إنشاء حساب ===== */
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin: 1.5rem 0;
+  opacity: 0;
+  animation: fadeSlideUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.52s forwards;
+}
+
+.dividerLine {
+  flex: 1;
+  height: 1px;
+  background-color: #94a3b8;
+}
+
+.dividerText {
+  font-size: 0.725rem;
+  font-weight: 700;
+  color: #475569;
+  letter-spacing: 0.08em;
+}
+
+.createAccountRow {
+  text-align: center;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #475569;
+  letter-spacing: 0.03em;
+  opacity: 0;
+  animation: fadeSlideUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.58s forwards;
+}
+
+.createAccountLink {
+  display: inline-block;
+  color: #0b132b;
+  text-decoration: underline;
+  font-weight: 800;
+  margin-left: 0.35rem;
+  transition: color 0.25s ease, transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.createAccountLink:hover {
+  color: #1d4ed8;
+  transform: translateY(-1px) scale(1.03);
+}
+
+/* ===== الفوتر ===== */
+.footerText {
+  text-align: center;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  color: #64748b;
+  letter-spacing: 0.05em;
+  opacity: 0;
+  animation: fadeSlideUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.65s forwards;
+}
+
+@media (max-width: 960px) {
+  .pageWrapper {
+    grid-template-columns: 1fr;
+  }
+  .leftVisualSection {
+    display: none;
+  }
+  .rightFormSection {
+    padding: 2rem 1.5rem;
+  }
+}
